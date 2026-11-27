@@ -108,6 +108,18 @@ textarea:focus{border-color:var(--gm);}
 .deq{font-size:11px;color:#6B3D9A;margin-top:2px;}
 .noh{font-size:13px;color:var(--muted);font-style:italic;padding:16px 0;}
 #notify{position:fixed;top:14px;right:14px;z-index:999;background:var(--gd);color:var(--goldf);padding:9px 16px;border-radius:6px;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.2);display:none;}
+.sk-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px}
+.sk-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.sk-l{font-size:10px;color:var(--muted);display:block;margin-bottom:2px}
+.sk-in{width:100%;padding:7px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:12px;font-family:'Source Serif 4',serif;box-sizing:border-box;background:#fff}
+.sk-btn{padding:7px 14px;background:var(--gd);color:var(--goldf);border:none;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Source Serif 4',serif}
+.sk-btn.alt{background:#2D6A2D;color:#fff}
+.sk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sk-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.sk-tbl th{text-align:left;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:4px 6px;border-bottom:1px solid var(--border)}
+.sk-tbl td{padding:6px;border-bottom:1px solid #EEE8DA;vertical-align:top}
+.sk-tbl .n{text-align:right;white-space:nowrap}
+.sk-x{color:#B0392B;cursor:pointer;font-size:12px;padding:0 4px}
 </style>
 </head>
 <body>
@@ -160,6 +172,8 @@ textarea:focus{border-color:var(--gm);}
     <button class="tab" onclick="showTab('weather')">🌤 Weather</button>
     <button class="tab" onclick="showTab('contracting')">🚜 Contracting</button>
     <button class="tab" onclick="showTab('planner')">📅 Crop Planner</button>
+    <button class="tab" onclick="showTab('cattle')">🐄 Cattle</button>
+    <button class="tab" onclick="showTab('sheep')">🐑 Sheep</button>
   </div>
 </header>
 
@@ -255,37 +269,154 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 // ── Farm Data ──────────────────────────────────────────────────────────────
 const FIELDS=[
-  {n:"5150",name:"Horse Pasteur",     acres:5.39, ha:2.18, crop:"1 Cut then Graze",  pH:5.75,P:3,  K:1,  Mg:3,  OM:9,    sd:"Apr 2025"},
-  {n:"9720",name:"Land Field",        acres:8.95, ha:3.62, crop:"Winter Wheat",      pH:6.41,P:2,  K:0,  Mg:3,  OM:9.69, sd:"Apr 2025"},
-  {n:"4437",name:"Cow Pasteur",       acres:8.15, ha:3.3,  crop:"1 Cut then Graze",  pH:5.6, P:3,  K:1,  Mg:3,  OM:9.2,  sd:"Apr 2025"},
-  {n:"6418",name:"Meadow",            acres:5.63, ha:2.28, crop:"1 Cut then Graze",  pH:6.4, P:3,  K:2,  Mg:3,  OM:null, sd:"Mar 2021"},
-  {n:"2333",name:"New Covert",        acres:16.9, ha:6.84, crop:"2 Cuts then Graze", pH:6.5, P:3.5,K:2.4,Mg:5.4,OM:null, sd:"Mar 2022"},
-  {n:"6993",name:"Eight",             acres:8.03, ha:3.25, crop:"Maize",             pH:6.8, P:2,  K:null,Mg:2, OM:null, sd:"Feb 2023"},
-  {n:"7884",name:"Six",               acres:5.96, ha:2.41, crop:"Maize",             pH:6.1, P:1,  K:1,  Mg:2,  OM:null, sd:"Feb 2023"},
-  {n:"686", name:"Road Field",        acres:7.88, ha:3.19, crop:"2 Cuts then Graze", pH:6.2, P:0,  K:1,  Mg:3,  OM:null, sd:"Feb 2023"},
-  {n:"8896",name:"Small Field",       acres:3.56, ha:1.44, crop:"2 Cuts then Graze", pH:5.8, P:0,  K:0,  Mg:3,  OM:null, sd:"Feb 2023"},
-  {n:"6639",name:"Big Orchard",       acres:1.33, ha:0.54, crop:"Grazing Grass",     pH:null,P:null,K:null,Mg:null,OM:null,sd:"2010"},
-  {n:"6140",name:"Small Orchard",     acres:0.54, ha:0.22, crop:"Grazing Grass",     pH:null,P:null,K:null,Mg:null,OM:null,sd:"2010"},
-  {n:"5125",name:"Bank Field",        acres:4.84, ha:1.96, crop:"Grazing Grass",     pH:5.76,P:4,  K:3,  Mg:4,  OM:11.7, sd:"Apr 2025"},
-  {n:"4914",name:"Paddock",           acres:3.34, ha:1.35, crop:"Grazing Grass",     pH:6.25,P:3,  K:null,Mg:4, OM:12.8, sd:"Mar 2021"},
-  {n:"3110",name:"Big Moors",         acres:16.09,ha:6.51, crop:"1 Cut then Graze",  pH:5.9, P:2,  K:1,  Mg:3,  OM:null, sd:"Mar 2021"},
-  {n:"4695",name:"Game Keepers Patch",acres:2.97, ha:1.2,  crop:"SFI/Bird Cover",    pH:null,P:null,K:null,Mg:null,OM:null,sd:"2010"},
-  {n:"5899",name:"Corner Field",      acres:7.98, ha:3.23, crop:"Maize",             pH:6.9, P:3.1,K:2.6,Mg:4.5,OM:6.2,  sd:"Feb 2026"},
-  {n:"2583",name:"Wernllwyd",         acres:6.77, ha:2.74, crop:"Maize",             pH:6.5, P:3.2,K:2.5,Mg:4.5,OM:5.5,  sd:"Feb 2026"},
-  {n:"681", name:"Oaken Meadow",      acres:9.59, ha:3.88, crop:"Maize",             pH:6.6, P:3.8,K:2.5,Mg:4,  OM:5.6,  sd:"Feb 2026"},
-  {n:"4389",name:"Dyke Field",        acres:12.01,ha:4.86, crop:"Maize",             pH:7.0, P:3.9,K:3.4,Mg:4.7,OM:5.2,  sd:"Feb 2026"},
-  {n:"2696",name:"Savages",           acres:14.85,ha:6.01, crop:"2 Cuts then Graze", pH:6.61,P:2,  K:1,  Mg:2,  OM:6.82, sd:"Apr 2025"},
-  {n:"5377",name:"Bottom Big Field",  acres:10.33,ha:4.18, crop:"1 Cut then Graze",  pH:6.3, P:3.1,K:2.1,Mg:4.7,OM:null, sd:"Mar 2022"},
-  {n:"7162",name:"Big Field",         acres:25.99,ha:10.52,crop:"Winter Barley",     pH:7.3, P:2.4,K:2.2,Mg:2.1,OM:null, sd:"Mar 2016"},
-  {n:"3565",name:"Dulux",             acres:13.54,ha:5.48, crop:"Maize",             pH:6.47,P:2,  K:1,  Mg:3,  OM:6.15, sd:"Apr 2025"},
-  {n:"2395",name:"Quarry Field",      acres:11.12,ha:4.5,  crop:"Winter Wheat",      pH:6.1, P:2.6,K:1.5,Mg:3.4,OM:null, sd:"Mar 2020"},
-  {n:"1004",name:"Little Moors",      acres:14.01,ha:5.67, crop:"Winter Wheat",      pH:6.8, P:2.3,K:1.6,Mg:5.8,OM:null, sd:"Mar 2021"},
-  {n:"8990",name:"Western Meadow",    acres:10.63,ha:4.3,  crop:"Winter Wheat",      pH:6.2, P:3.7,K:2.4,Mg:4.3,OM:null, sd:"Mar 2022"},
-  {n:"8877",name:"Seven",             acres:6.87, ha:2.78, crop:"Maize",             pH:6.3, P:1,  K:1,  Mg:3,  OM:null, sd:"Feb 2023"},
-  {n:"369", name:"House Field",       acres:9.61, ha:3.89, crop:"Maize",             pH:5.8, P:1,  K:1,  Mg:3,  OM:null, sd:"Feb 2023"},
-  {n:"8455",name:"Bottom Field",      acres:10.87,ha:4.4,  crop:"Maize",             pH:5.7, P:1,  K:null,Mg:3, OM:null, sd:"Feb 2023"},
-  {n:"499", name:"Under Dave",        acres:6.52, ha:2.64, crop:"Maize",             pH:6.8, P:1,  K:1,  Mg:3,  OM:null, sd:"Feb 2023"},
+  {n:"5150",name:"Horse Pasteur",     acres:5.39, ha:2.18, crop:"1 Cut then Graze",baseCrop:"1 Cut then Graze",  pH:5.75,P:3,  K:1,  Mg:3,  OM:9,    sd:"Apr 2025"},
+  {n:"9720",name:"Land Field",        acres:8.95, ha:3.62, crop:"Winter Wheat",baseCrop:"Winter Wheat",      pH:6.41,P:2,  K:0,  Mg:3,  OM:9.69, sd:"Apr 2025"},
+  {n:"4437",name:"Cow Pasteur",       acres:8.15, ha:3.3,  crop:"1 Cut then Graze",baseCrop:"1 Cut then Graze",  pH:5.6, P:3,  K:1,  Mg:3,  OM:9.2,  sd:"Apr 2025"},
+  {n:"6418",name:"Meadow",            acres:5.63, ha:2.28, crop:"1 Cut then Graze",baseCrop:"1 Cut then Graze",  pH:6.4, P:3,  K:2,  Mg:3,  OM:null, sd:"Mar 2021"},
+  {n:"2333",name:"New Covert",        acres:16.9, ha:6.84, crop:"2 Cuts then Graze",baseCrop:"2 Cuts then Graze", pH:6.5, P:3.5,K:2.4,Mg:5.4,OM:null, sd:"Mar 2022"},
+  {n:"6993",name:"Eight",             acres:8.03, ha:3.25, crop:"Maize",baseCrop:"Maize",             pH:6.8, P:2,  K:null,Mg:2, OM:null, sd:"Feb 2023"},
+  {n:"7884",name:"Six",               acres:5.96, ha:2.41, crop:"Maize",baseCrop:"Maize",             pH:6.1, P:1,  K:1,  Mg:2,  OM:null, sd:"Feb 2023"},
+  {n:"686", name:"Road Field",        acres:7.88, ha:3.19, crop:"2 Cuts then Graze",baseCrop:"2 Cuts then Graze", pH:6.2, P:0,  K:1,  Mg:3,  OM:null, sd:"Feb 2023"},
+  {n:"8896",name:"Small Field",       acres:3.56, ha:1.44, crop:"2 Cuts then Graze",baseCrop:"2 Cuts then Graze", pH:5.8, P:0,  K:0,  Mg:3,  OM:null, sd:"Feb 2023"},
+  {n:"6639",name:"Big Orchard",       acres:1.33, ha:0.54, crop:"Grazing Grass",baseCrop:"Grazing Grass",     pH:null,P:null,K:null,Mg:null,OM:null,sd:"2010"},
+  {n:"6140",name:"Small Orchard",     acres:0.54, ha:0.22, crop:"Grazing Grass",baseCrop:"Grazing Grass",     pH:null,P:null,K:null,Mg:null,OM:null,sd:"2010"},
+  {n:"5125",name:"Bank Field",        acres:4.84, ha:1.96, crop:"Grazing Grass",baseCrop:"Grazing Grass",     pH:5.76,P:4,  K:3,  Mg:4,  OM:11.7, sd:"Apr 2025"},
+  {n:"4914",name:"Paddock",           acres:3.34, ha:1.35, crop:"Grazing Grass",baseCrop:"Grazing Grass",     pH:6.25,P:3,  K:null,Mg:4, OM:12.8, sd:"Mar 2021"},
+  {n:"3110",name:"Big Moors",         acres:16.09,ha:6.51, crop:"1 Cut then Graze",baseCrop:"1 Cut then Graze",  pH:5.9, P:2,  K:1,  Mg:3,  OM:null, sd:"Mar 2021"},
+  {n:"4695",name:"Game Keepers Patch",acres:2.97, ha:1.2,  crop:"SFI/Bird Cover",baseCrop:"SFI/Bird Cover",    pH:null,P:null,K:null,Mg:null,OM:null,sd:"2010"},
+  {n:"5899",name:"Corner Field",      acres:7.98, ha:3.23, crop:"Maize",baseCrop:"Maize",             pH:6.9, P:3.1,K:2.6,Mg:4.5,OM:6.2,  sd:"Feb 2026"},
+  {n:"2583",name:"Wernllwyd",         acres:6.77, ha:2.74, crop:"Maize",baseCrop:"Maize",             pH:6.5, P:3.2,K:2.5,Mg:4.5,OM:5.5,  sd:"Feb 2026"},
+  {n:"681", name:"Oaken Meadow",      acres:9.59, ha:3.88, crop:"Maize",baseCrop:"Maize",             pH:6.6, P:3.8,K:2.5,Mg:4,  OM:5.6,  sd:"Feb 2026"},
+  {n:"4389",name:"Dyke Field",        acres:12.01,ha:4.86, crop:"Maize",baseCrop:"Maize",             pH:7.0, P:3.9,K:3.4,Mg:4.7,OM:5.2,  sd:"Feb 2026"},
+  {n:"2696",name:"Savages",           acres:14.85,ha:6.01, crop:"2 Cuts then Graze",baseCrop:"2 Cuts then Graze", pH:6.61,P:2,  K:1,  Mg:2,  OM:6.82, sd:"Apr 2025"},
+  {n:"5377",name:"Bottom Big Field",  acres:10.33,ha:4.18, crop:"1 Cut then Graze",baseCrop:"1 Cut then Graze",  pH:6.3, P:3.1,K:2.1,Mg:4.7,OM:null, sd:"Mar 2022"},
+  {n:"7162",name:"Big Field",         acres:25.99,ha:10.52,crop:"Winter Barley",baseCrop:"Winter Barley",     pH:7.3, P:2.4,K:2.2,Mg:2.1,OM:null, sd:"Mar 2016"},
+  {n:"3565",name:"Dulux",             acres:13.54,ha:5.48, crop:"Maize",baseCrop:"Maize",             pH:6.47,P:2,  K:1,  Mg:3,  OM:6.15, sd:"Apr 2025"},
+  {n:"2395",name:"Quarry Field",      acres:11.12,ha:4.5,  crop:"Winter Wheat",baseCrop:"Winter Wheat",      pH:6.1, P:2.6,K:1.5,Mg:3.4,OM:null, sd:"Mar 2020"},
+  {n:"1004",name:"Little Moors",      acres:14.01,ha:5.67, crop:"Winter Wheat",baseCrop:"Winter Wheat",      pH:6.8, P:2.3,K:1.6,Mg:5.8,OM:null, sd:"Mar 2021"},
+  {n:"8990",name:"Western Meadow",    acres:10.63,ha:4.3,  crop:"Winter Wheat",baseCrop:"Winter Wheat",      pH:6.2, P:3.7,K:2.4,Mg:4.3,OM:null, sd:"Mar 2022"},
+  {n:"8877",name:"Seven",             acres:6.87, ha:2.78, crop:"Maize",baseCrop:"Maize",             pH:6.3, P:1,  K:1,  Mg:3,  OM:null, sd:"Feb 2023"},
+  {n:"369", name:"House Field",       acres:9.61, ha:3.89, crop:"Maize",baseCrop:"Maize",             pH:5.8, P:1,  K:1,  Mg:3,  OM:null, sd:"Feb 2023"},
+  {n:"8455",name:"Bottom Field",      acres:10.87,ha:4.4,  crop:"Maize",baseCrop:"Maize",             pH:5.7, P:1,  K:null,Mg:3, OM:null, sd:"Feb 2023"},
+  {n:"499", name:"Under Dave",        acres:6.52, ha:2.64, crop:"Maize",baseCrop:"Maize",             pH:6.8, P:1,  K:1,  Mg:3,  OM:null, sd:"Feb 2023"},
 ];
+
+// ── Season overlay + NVZ helpers ───────────────────────────────────────────
+const WELSH_FIELDS=new Set(["Dyke Field","Big Moors","New Covert","Little Moors","Wernllwyd","Oaken Meadow","Western Meadow","Quarry Field"]);
+const FIELDS_SEASON_OPTIONS=["2025-2026","2026-2027","2027-2028"];
+function defaultSeason(){const d=new Date();const y=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;return y+"-"+(y+1);}
+let fieldsSeason=(function(){try{const v=localStorage.getItem("gw-fields-season");if(v)return v;}catch(e){}return defaultSeason();})();
+let seasonStarts={};          // seasonStarts[season][fieldName]="YYYY-MM-DD"
+let startDateColumnOK=true;   // false if farm_crop_plan.start_date doesn't exist yet
+let planMissing=false;        // true if the selected season has no crop plan saved
+const SEASON_LIST=["2021-2022","2022-2023","2023-2024","2024-2025","2025-2026","2026-2027","2027-2028","2028-2029"];
+function seasonYear(season){return parseInt(String(season).slice(0,4),10);}
+function defaultSeasonStart(season){return season==="2025-2026"?"2000-01-01":seasonYear(season)+"-08-01";}
+function getSeasonStart(fieldName,season){return (seasonStarts[season]&&seasonStarts[season][fieldName])||defaultSeasonStart(season);}
+function getSeasonEnd(fieldName,season){
+  const i=SEASON_LIST.indexOf(season);
+  if(i<0||i>=SEASON_LIST.length-1)return "9999-12-31";
+  return getSeasonStart(fieldName,SEASON_LIST[i+1]);
+}
+function inSeasonWindow(fieldName,dateStr){
+  const d=String(dateStr||"").slice(0,10);if(!d)return true;
+  return d>=getSeasonStart(fieldName,fieldsSeason)&&d<getSeasonEnd(fieldName,fieldsSeason);
+}
+function fmtLongDate(iso){return new Date(iso+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+function cropLabel(c){return c==="—"?"No crop planned":c;}
+function nvzWindow(season){const y=seasonYear(season);return{start:y+"-09-01",end:(y+1)+"-08-31"};}
+const NVZ_LIMIT=250; // kg total N/ha from organic manures (Wales, per field)
+// Total N (not crop-available) in kg/acre for an organic application, or null if not organic
+function organicTotalNPerAcre(e){
+  const na=e.nutrient_application||null;
+  const prod=((na&&na.product)||"").toLowerCase();
+  const text=((e.title||"")+" "+(e.description||"")+" "+(e.quantity||"")+" "+(e.raw||"")).toLowerCase();
+  const all=prod+" "+text;
+  if(/slurry\s*sol|dirty water/.test(all))return null;
+  if(!(e.category==="Fertilising"||na))return null;
+  const sepMuck=/separator\s*muck|separated solids|solid separator/.test(all);
+  const sepFluid=/separator\s*(liquid|fluid)|separated (liquid|fluid)/.test(all);
+  const slurry=/slurry/.test(all)||sepFluid;
+  const fym=/\bfym\b|farmyard|\bmanure\b|\bmuck\b/.test(all);
+  if(!sepMuck&&!slurry&&!fym)return null;
+  if(na&&typeof na.organic_total_N_kg_acre==="number")return{v:na.organic_total_N_kg_acre,src:"stored"};
+  const num="([\\d,]*\\.?\\d+)";
+  const per="\\s*(?:/|per)\\s*(?:ac|acre)";
+  let m;
+  const type=sepMuck||(fym&&!slurry)?"solid":"liquid";
+  if(type==="liquid"){
+    m=text.match(new RegExp(num+"\\s*(?:gal|gallons?)"+per));
+    if(m)return{v:parseFloat(m[1].replace(/,/g,""))/1000*11.82,src:"rate"};
+    m=text.match(new RegExp(num+"\\s*(?:m3|m³|cubic met(?:re|er)s?)\\s*(?:/|per)\\s*ha"));
+    if(m)return{v:parseFloat(m[1])*2.6/2.471,src:"rate"};
+  }else{
+    m=text.match(new RegExp(num+"\\s*(?:t|tonnes?|tons?)"+per));
+    if(m)return{v:parseFloat(m[1])*6,src:"rate"};
+    m=text.match(new RegExp(num+"\\s*(?:t|tonnes?|tons?)\\s*(?:/|per)\\s*ha"));
+    if(m)return{v:parseFloat(m[1])*6/2.471,src:"rate"};
+  }
+  const n=na&&na.N_kg_acre;
+  if(n>0){
+    if(sepMuck)return{v:n*7.5,src:"estimated"};
+    if(type==="solid")return{v:n*6/1.8,src:"estimated"};
+    return{v:n*(/trailing\s*shoe/.test(all)?11.82/9:11.82/6),src:"estimated"};
+  }
+  return{v:null,src:"unknown"};
+}
+function getNvzStats(fieldName){
+  const w=nvzWindow(fieldsSeason);
+  let totalAc=0;const jobs=[],unknown=[];
+  entries.forEach(e=>{
+    if(!(e.fields||[]).includes(fieldName))return;
+    const d=String(e.jobDate||"").slice(0,10);
+    if(d<w.start||d>w.end)return;
+    const r=organicTotalNPerAcre(e);
+    if(!r)return;
+    if(r.v===null){unknown.push({date:d,title:e.title});return;}
+    totalAc+=r.v;
+    jobs.push({date:d,title:e.title,kgha:r.v*2.471,src:r.src});
+  });
+  const total=Math.round(totalAc*2.471);
+  return{total,jobs:jobs.sort((a,b)=>a.date.localeCompare(b.date)),unknown,window:w,pct:Math.round(total/NVZ_LIMIT*100)};
+}
+function nvzBarHtml(fieldName,compact){
+  if(!WELSH_FIELDS.has(fieldName))return "";
+  const st=getNvzStats(fieldName);
+  const pctW=Math.min(100,st.pct);
+  const colr=st.pct>100?"#B0392B":st.pct>80?"#C4870A":"#2F6F8F";
+  if(compact){
+    return `<div style="margin-bottom:4px"><div style="background:#E3EEF3;border-radius:3px;height:5px;overflow:hidden"><div style="width:${pctW}%;height:5px;background:${colr};border-radius:3px"></div></div><div style="font-size:10px;color:${colr};margin-top:2px">NVZ ${st.total}/${NVZ_LIMIT} kg/ha organic N${st.unknown.length?" +?":""}</div></div>`;
+  }
+  const jobsHtml=st.jobs.length?st.jobs.map(j=>`<div style="display:flex;justify-content:space-between;font-size:11px;color:#555;padding:2px 0"><span>${fmtLongDate(j.date)} · ${j.title}${j.src==="estimated"?" <em>(est.)</em>":""}</span><span>${Math.round(j.kgha)} kg/ha</span></div>`).join(""):`<div style="font-size:11px;color:#888">No slurry or manure recorded in this window.</div>`;
+  const unk=st.unknown.length?`<div style="background:#FFF8E1;border-left:3px solid #C4870A;border-radius:4px;padding:6px 10px;margin-top:8px;font-size:11px;color:#7A5A00">⚠️ ${st.unknown.length} organic job${st.unknown.length>1?"s":""} with no rate recorded, not counted: ${st.unknown.map(u=>fmtLongDate(u.date)).join(", ")}</div>`:"";
+  return `<div class="dc" style="margin-bottom:14px;border-top:3px solid #2F6F8F">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><h3 style="margin:0">NVZ — Organic N (Wales)</h3></div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">${fmtLongDate(st.window.start)} → ${fmtLongDate(st.window.end)}</div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="font-weight:700;color:#444">Total N applied</span><span><strong style="color:${colr}">${st.pct}%</strong> · ${st.total}/${NVZ_LIMIT} kg/ha · ${Math.max(0,NVZ_LIMIT-st.total)} rem</span></div>
+    <div style="background:#E3EEF3;border-radius:3px;height:10px;overflow:hidden"><div style="width:${pctW}%;height:10px;background:${colr};border-radius:3px;transition:width .4s"></div></div>
+    ${st.pct>100?`<div style="background:#B0392B;color:#fff;padding:6px 10px;border-radius:5px;font-size:12px;font-weight:600;margin-top:8px">⚠️ Over the ${NVZ_LIMIT} kg/ha organic N limit</div>`:""}
+    <div style="margin-top:10px">${jobsHtml}</div>${unk}
+    <div style="margin-top:8px;font-size:10px;color:#AAA">Total N (not crop-available) from slurry/FYM · limit is ${NVZ_LIMIT} kg/ha in any rolling 12 months; this bar uses a fixed window from 1 Sept · cattle slurry 2.6 kg/m³, cattle FYM 6 kg/t</div>
+  </div>`;
+}
+function buildSystemPrompt(){
+  return SYSTEM_PROMPT.replace("__SEASON__",fieldsSeason).replace("__FIELDS__",JSON.stringify(FIELDS.map(f=>({name:f.name,acres:f.acres,ha:(f.acres/2.47).toFixed(2),crop:f.crop}))));
+}
+async function applyFieldsSeason(season){
+  fieldsSeason=season;
+  try{localStorage.setItem("gw-fields-season",season);}catch(e){}
+  const map=await loadCropPlanSeason(season);
+  const i=SEASON_LIST.indexOf(season);
+  if(i>=0&&i<SEASON_LIST.length-1)await loadCropPlanSeason(SEASON_LIST[i+1]);
+  planMissing=Object.keys(map).length===0&&season!=="2025-2026";
+  FIELDS.forEach(f=>{f.crop=map[f.name]||(season==="2025-2026"?f.baseCrop:"—");});
+  try{renderFields();}catch(e){}
+}
+async function changeFieldsSeason(season){
+  await applyFieldsSeason(season);
+  const dv=document.getElementById("diary-view");
+  if(dv&&dv.style.display!=="none"&&dv.dataset&&dv.dataset.field){try{renderDiary(dv.dataset.field);}catch(e){}}
+}
 // Phase-aware RB209 targets per crop
 // Grass cuts: phase 1 = pre-cut, phase 2 = post-cut (aftercut/grazing)
 const TARGETS={
@@ -300,6 +431,7 @@ const TARGETS={
   "Spring Barley":     {phases:[{label:"Season",N:151,P:40,K:59}]},
   "Spring Wheat":      {phases:[{label:"Season",N:180,P:59,K:59}]},
   "Turnips":           {phases:[{label:"Season",N:49,P:12,K:15}]},
+  "Over Winter Fast Grass": {phases:[{label:"Establishment",N:60,P:30,K:60},{label:"Spring Cut",N:40,P:15,K:30}]},
   "SFI/Bird Cover":    {phases:[{label:"Season",N:0,P:0,K:0}]},
 };
 
@@ -317,6 +449,7 @@ const MAX_YIELD_N = {
   "2 Cuts then Graze": 200,  // Yara 90-100kg/ha per cut × 2 cuts
   "Grazing Grass":     150,  // practical max for continuous grazing
   "Turnips":            80,  // practical max for turnips
+  "Over Winter Fast Grass": 100, // cover crop / blackgrass trap crop - modest N, not pushed for max yield
 };
 
 // Cut dates stored locally per field (keyed by field name)
@@ -342,11 +475,11 @@ function getFieldPhase(fieldName){
   if(!tgt||tgt.phases.length===1)return 0;
   // Check job log for silage entries on this field
   const silageDates=entries
-    .filter(e=>e.category==="Silage"&&(e.fields||[]).includes(fieldName))
+    .filter(e=>e.category==="Silage"&&(e.fields||[]).includes(fieldName)&&inSeasonWindow(fieldName,e.jobDate))
     .map(e=>e.jobDate)
     .sort();
   // Also check manually recorded cut dates
-  const manualCuts=getCutDates(fieldName);
+  const manualCuts=getCutDates(fieldName).filter(d=>inSeasonWindow(fieldName,d));
   const allCuts=[...new Set([...silageDates,...manualCuts])].sort();
   const phase=Math.min(allCuts.length, tgt.phases.length-1);
   return{phase, cutDates:allCuts};
@@ -362,6 +495,7 @@ function getNPA(fieldName){
   let N=0,P=0,K=0;
   entries.forEach(e=>{
     if(!(e.fields||[]).includes(fieldName)||!e.nutrient_application)return;
+    if(!inSeasonWindow(fieldName,e.jobDate))return;
     // For multi-phase, only count entries after last cut date for current phase
     if(isMultiPhase&&phase>0&&lastCut&&e.jobDate<=lastCut)return;
     const na=e.nutrient_application;
@@ -376,6 +510,7 @@ function getNPATotal(fieldName){
   let N=0,P=0,K=0;
   entries.forEach(e=>{
     if(!(e.fields||[]).includes(fieldName)||!e.nutrient_application)return;
+    if(!inSeasonWindow(fieldName,e.jobDate))return;
     const na=e.nutrient_application;
     N+=((na.N_kg_acre||0)*2.47);P+=((na.P_kg_acre||0)*2.47);K+=((na.K_kg_acre||0)*2.47);
   });
@@ -567,12 +702,12 @@ function predictIndices(field, appliedNPA){
   };
 }
 
-const CROP_ORDER=["1 Cut then Graze","2 Cuts then Graze","Grazing Grass","Winter Wheat","Winter Barley","Spring Barley","Spring Wheat","Maize","Turnips","SFI/Bird Cover"];
-const CC={"Grazing Grass":"#2D6A2D","1 Cut then Graze":"#3D7A3D","2 Cuts then Graze":"#5A9A5A","Winter Wheat":"#8B6914","Winter Barley":"#C4870A","Spring Barley":"#E8A020","Spring Wheat":"#C8A000","Maize":"#6B3D9A","Turnips":"#5A7A2A","SFI/Bird Cover":"#1A5C7A"};
+const CROP_ORDER=["1 Cut then Graze","2 Cuts then Graze","Grazing Grass","Winter Wheat","Winter Barley","Spring Barley","Spring Wheat","Maize","Turnips","Over Winter Fast Grass","SFI/Bird Cover","—"];
+const CC={"—":"#999","Grazing Grass":"#2D6A2D","1 Cut then Graze":"#3D7A3D","2 Cuts then Graze":"#5A9A5A","Winter Wheat":"#8B6914","Winter Barley":"#C4870A","Spring Barley":"#E8A020","Spring Wheat":"#C8A000","Maize":"#6B3D9A","Turnips":"#5A7A2A","Over Winter Fast Grass":"#7AA05A","SFI/Bird Cover":"#1A5C7A"};
 const CATS=[{label:"Cultivation",color:"#8B6914",bg:"#FDF3DC"},{label:"Drilling",color:"#2D6A2D",bg:"#E8F5E8"},{label:"Spraying",color:"#1A5C7A",bg:"#E0F0F8"},{label:"Harvesting",color:"#C4520A",bg:"#FEF0E6"},{label:"Fertilising",color:"#6B3D9A",bg:"#F3EBF9"},{label:"Silage",color:"#3D7A3D",bg:"#E6F4E6"},{label:"Machinery",color:"#555555",bg:"#F0F0F0"},{label:"Fencing",color:"#7A4E2D",bg:"#F5EDE6"},{label:"Livestock",color:"#B0392B",bg:"#FDECEA"},{label:"General",color:"#4A6070",bg:"#EBF0F4"}];
 
-const SYSTEM_PROMPT=`You are a farm job log assistant for Gwarthlow Farm, Powys. Farmer: Ed. Machinery: Massey Ferguson 7S.180, Merlo TF 33.7, Massey Ferguson 6480. Season 2025-2026.
-FIELDS: ${JSON.stringify(FIELDS.map(f=>({name:f.name,acres:f.acres,ha:(f.acres/2.47).toFixed(2),crop:f.crop})))}
+const SYSTEM_PROMPT=`You are a farm job log assistant for Gwarthlow Farm, Powys. Farmer: Ed. Machinery: Massey Ferguson 7S.180, Merlo TF 33.7, Massey Ferguson 6480. Season __SEASON__.
+FIELDS: __FIELDS__
 Slurry nutrient values (splash plate, cattle, 6%DM, Yara guidance): per 1000 gallons splash plate: N=6.0 kg/acre, P=4.99 kg/acre, K=11.34 kg/acre. Trailing shoe: N=9.0 kg/acre per 1000 gal.
 IMPORTANT: All nutrient values must be stored in kg/ACRE (not kg/ha). The app converts to kg/ha for display automatically.
 Product analysis (nutrients per kg of product):
@@ -595,8 +730,9 @@ Rules:
 4. grass/silage fields = all grass type fields
 5. All nutrient values in kg/ACRE in the JSON output
 6. If multiple fields mentioned calculate using average acres
+7. For slurry and manure (cattle) also output organic_total_N_kg_acre = TOTAL nitrogen (Welsh NVZ standard values, not crop-available): slurry gallons_per_acre ÷ 1000 × 11.82; FYM/separator muck tonnes_per_acre × 6. Omit it (or 0) for manufactured fertiliser, and do not count "Slurry Sol" additive.
 Respond ONLY valid JSON (no markdown, no backticks):
-{"title":"max 6 words","description":"1-2 sentences with field names and totals","category":"Cultivation|Drilling|Spraying|Harvesting|Fertilising|Silage|Machinery|Fencing|Livestock|General","fields":["exact field names"],"machinery":"or null","quantity":"rate and total or null","date_override":"YYYY-MM-DD or null","nutrient_application":{"product":"product name","rate_kg_acre":0,"N_kg_acre":0,"P_kg_acre":0,"K_kg_acre":0}}`;
+{"title":"max 6 words","description":"1-2 sentences with field names and totals","category":"Cultivation|Drilling|Spraying|Harvesting|Fertilising|Silage|Machinery|Fencing|Livestock|General","fields":["exact field names"],"machinery":"or null","quantity":"rate and total or null","date_override":"YYYY-MM-DD or null","nutrient_application":{"product":"product name","rate_kg_acre":0,"N_kg_acre":0,"P_kg_acre":0,"K_kg_acre":0,"organic_total_N_kg_acre":0}}`;
 
 // ── State ──────────────────────────────────────────────────────────────────
 let entries=[],filterCat="All",editingId=null,confirmDeleteId=null,apiKey="",currentDiary=null,syncInterval=null;
@@ -655,6 +791,7 @@ async function loadFromSupabase(){
       loggedAt:r.logged_at,jobDate:r.job_date,injected:r.injected
     }));
     renderEntries();
+    try{renderFields();}catch(e){}
     document.getElementById("entry-count").textContent=entries.length+(entries.length===1?" entry":" entries");
     setSyncStatus("✅ Synced · "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));
   }catch(e){setSyncStatus("⚠️ Sync failed: "+e.message);}
@@ -745,7 +882,7 @@ async function logJob(){
     const res=await fetch("https://api.anthropic.com/v1/messages",{
       method:"POST",
       headers:{"Content-Type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:SYSTEM_PROMPT,messages:[{role:"user",content:text}]})
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:buildSystemPrompt(),messages:[{role:"user",content:text}]})
     });
     const data=await res.json();
     if(data.error)throw new Error(data.error.message);
@@ -831,11 +968,14 @@ function showTab(tab){
   document.getElementById("tab-weather").style.display=tab==="weather"?"":"none";
   document.getElementById("tab-contracting").style.display=tab==="contracting"?"":"none";
   document.getElementById("tab-planner").style.display=tab==="planner"?"":"none";
-  document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",(i===0&&tab==="log")||(i===1&&tab==="fields")||(i===2&&tab==="costs")||(i===3&&tab==="cropplan")||(i===4&&tab==="weather")||(i===5&&tab==="contracting")||(i===6&&tab==="planner")));
+  document.getElementById("tab-cattle").style.display=tab==="cattle"?"":"none";
+  document.getElementById("tab-sheep").style.display=tab==="sheep"?"":"none";
+  document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",(i===0&&tab==="log")||(i===1&&tab==="fields")||(i===2&&tab==="costs")||(i===3&&tab==="cropplan")||(i===4&&tab==="weather")||(i===5&&tab==="contracting")||(i===6&&tab==="planner")||(i===7&&tab==="cattle")||(i===8&&tab==="sheep")));
   if(tab==="fields") showFieldList();
   if(tab==="costs"){ renderGrossMargins(); loadContractingJobs(); loadFuelEntries(); }
   if(tab==="contracting"){ initContractingTab(); }
   if(tab==="planner"){ initPlannerTab(); }
+  if(tab==="cattle"||tab==="sheep"){ stockInitTab(tab); }
   if(tab==="cropplan") renderCropPlanTab();
   if(tab==="weather") renderWeather();
 }
@@ -1087,13 +1227,15 @@ function renderFields(){
   if(!c) return;
   try{
   const g={};FIELDS.forEach(f=>{if(!g[f.crop])g[f.crop]=[];g[f.crop].push(f);});
-  c.innerHTML=CROP_ORDER.filter(cr=>g[cr]).map(crop=>{
+  const seasonHdr=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><label style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)">Season</label><select onchange="changeFieldsSeason(this.value)" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:5px;font-size:13px;font-family:'Source Serif 4',serif;background:#FDFBF7">${FIELDS_SEASON_OPTIONS.map(s=>`<option value="${s}"${s===fieldsSeason?" selected":""}>${s.replace("-","–")}</option>`).join("")}</select></div>${planMissing?`<div style="background:#FFF8E1;border-left:3px solid #C4870A;border-radius:4px;padding:8px 12px;margin-bottom:14px;font-size:12px;color:#7A5A00">No crop plan saved for ${fieldsSeason.replace("-","–")} yet. Fill it in on the Crop Plan tab and the fields will move here.</div>`:""}`;
+  c.innerHTML=seasonHdr+CROP_ORDER.filter(cr=>g[cr]).map(crop=>{
     const fl=g[crop];const tot=fl.reduce((s,f)=>s+f.acres,0).toFixed(1);const col=CC[crop]||"#555";
-    return`<div class="cs"><div class="ch"><span class="ct" style="color:${col}">${crop}</span><span class="cc">${fl.length} fields · ${tot} acres</span><div class="cr"></div></div><div class="fg">${fl.map(f=>{
+    return`<div class="cs"><div class="ch"><span class="ct" style="color:${col}">${cropLabel(crop)}</span><span class="cc">${fl.length} fields · ${tot} acres</span><div class="cr"></div></div><div class="fg">${fl.map(f=>{
       const ap=getNPA(f.name);const tg=TARGETS[f.crop]||{N:0};const pct=tg.N>0?Math.min(100,Math.round(ap.N/tg.N*100)):null;
       return`<div class="fc" style="border-left:3px solid ${col}" onclick="showDiary('${f.name.replace(/'/g,"\\'")}')">
         <div class="fn">${f.name}</div><div class="fs">${f.acres} ac · ${f.ha} ha</div>
         ${pct!==null?`<div style="margin-bottom:4px"><div style="background:#F0EBE0;border-radius:3px;height:5px;overflow:hidden"><div style="width:${pct}%;height:5px;background:${pct>80?"#B0392B":pct>50?"#C4870A":"#3D7A3D"};border-radius:3px"></div></div><div style="font-size:10px;color:${col};margin-top:2px">${pct}% N applied</div></div>`:""}
+        ${nvzBarHtml(f.name,true)}
         <div class="fi">${f.pH!=null?`<span class="it">pH ${f.pH}</span>`:""}${f.P!=null?`<span class="it">P${f.P}</span>`:""}${f.K!=null?`<span class="it">K${f.K}</span>`:""}${f.Mg!=null?`<span class="it">Mg${f.Mg}</span>`:""}${f.OM!=null?`<span class="it">OM${f.OM}%</span>`:""}</div>
         ${(()=>{
           try{
@@ -1118,6 +1260,7 @@ function renderFields(){
 
 function renderDiary(name){
   const dv = document.getElementById("diary-view");
+  dv.dataset.field = name;
   const f = FIELDS.find(x=>x.name===name);
   if(!f){ dv.innerHTML=`<div style="padding:20px;color:#B0392B">Field not found: ${name}</div>`; return; }
 
@@ -1142,7 +1285,7 @@ function renderDiary(name){
   let html = '';
 
   // Header
-  html += `<div class="dvh"><button class="dvb" id="diary-back-btn">←</button><div><h2>${name}</h2><div class="dvhc" style="color:${col}">${f.crop} · ${f.acres} ac (${f.ha} ha)</div></div></div>`;
+  html += `<div class="dvh"><button class="dvb" id="diary-back-btn">←</button><div><h2>${name}</h2><div class="dvhc" style="color:${col}">${cropLabel(f.crop)} · ${f.acres} ac (${f.ha} ha)${WELSH_FIELDS.has(name)?` <span style="background:#2F6F8F;color:#fff;border-radius:10px;padding:1px 8px;font-size:10px;font-weight:700;margin-left:6px">Wales · NVZ rules</span>`:""}</div></div></div>`;
   html += `<div class="dvbody">`;
 
   // Phase progress (grass only)
@@ -1301,8 +1444,9 @@ function renderDiary(name){
     ${dualBar("N", ap.N, gN, aN, pNg, pNa)}
     ${dualBar("P", ap.P, gP, aP, pPg, pPa)}
     ${dualBar("K", ap.K, gK, aK, pKg, pKa)}
-    <div style="margin-top:8px;font-size:10px;color:#AAA">RB209 2023 · kg/ha · ${isMultiPhase?"Resets after each cut":"Full season"}</div>
+    <div style="margin-top:8px;font-size:10px;color:#AAA">RB209 2023 · kg/ha · ${isMultiPhase?"Resets after each cut":"Full season"} · ${fieldsSeason.replace("-","–")}${getSeasonStart(name,fieldsSeason)>"2001"?" from "+fmtLongDate(getSeasonStart(name,fieldsSeason)):""}</div>
   </div>`;
+  html += nvzBarHtml(name,false);
 
   // Growth stage predictor
   const gsHtml = renderGrowthStageSection(f);
@@ -1515,6 +1659,7 @@ function notify(msg){const el=document.getElementById("notify");el.textContent=m
 // ── Init ───────────────────────────────────────────────────────────────────
 async function init(){
   renderFilterBar();
+  try{await applyFieldsSeason(fieldsSeason);}catch(e){console.error(e);}
   await loadFromSupabase();
   await loadLeyCache();
   if(syncInterval)clearInterval(syncInterval);
@@ -1592,32 +1737,48 @@ function renderGrossMargins(){
 }
 
 // ── Crop Plan Functions ─────────────────────────────────────────────────────
-const ALL_CROPS_LIST=["1 Cut then Graze","2 Cuts then Graze","Grazing Grass","Winter Wheat","Winter Barley","Spring Barley","Spring Wheat","Maize","Turnips","SFI/Bird Cover"];
+const ALL_CROPS_LIST=["1 Cut then Graze","2 Cuts then Graze","Grazing Grass","Winter Wheat","Winter Barley","Spring Barley","Spring Wheat","Maize","Turnips","Over Winter Fast Grass","SFI/Bird Cover"];
 const CP_SEASONS=["2021-2022","2022-2023","2023-2024","2024-2025","2025-2026","2026-2027","2027-2028","2028-2029"];
 const HISTORY_2024_25={"Horse Pasteur":"Temp Grass","Land Field":"Temp Grass","Cow Pasteur":"Temp Grass","Meadow":"Temp Grass","New Covert":"Temp Grass","Eight":"Temp Grass","Six":"Temp Grass","Road Field":"Temp Grass","Small Field":"Temp Grass","Big Orchard":"Perm Grass","Small Orchard":"Perm Grass","Bank Field":"Perm Grass","Paddock":"Perm Grass","Big Moors":"Perm Grass","Game Keepers Patch":"SFI/Bird Cover","Corner Field":"Winter Wheat","Wernllwyd":"Winter Wheat","Oaken Meadow":"Winter Wheat","Dyke Field":"Winter Wheat","Savages":"Spring Barley","Bottom Big Field":"Spring Barley","Big Field":"Maize","Dulux":"Maize","Quarry Field":"Maize","Little Moors":"Maize","Western Meadow":"Maize","Seven":"Maize","House Field":"Maize","Bottom Field":"Maize","Under Dave":"Maize"};
-let cropPlanCache={},activeSeason="2025-2026";
+let cropPlanCache={};
 async function loadCropPlanSeason(season){
   if(cropPlanCache[season])return cropPlanCache[season];
-  try{const data=await sbFetch("farm_crop_plan?season=eq."+encodeURIComponent(season)+"&select=field_name,crop");const map={};(data||[]).forEach(r=>map[r.field_name]=r.crop);cropPlanCache[season]=map;return map;}catch(e){return{};}
+  let data=null;
+  try{data=await sbFetch("farm_crop_plan?season=eq."+encodeURIComponent(season)+"&select=field_name,crop,start_date");startDateColumnOK=true;}
+  catch(e){
+    try{data=await sbFetch("farm_crop_plan?season=eq."+encodeURIComponent(season)+"&select=field_name,crop");startDateColumnOK=false;}catch(e2){return{};}
+  }
+  const map={};seasonStarts[season]={};
+  (data||[]).forEach(r=>{map[r.field_name]=r.crop;if(r.start_date)seasonStarts[season][r.field_name]=String(r.start_date).slice(0,10);});
+  cropPlanCache[season]=map;return map;
 }
 function getFieldCropForSeason(fieldName,season,supabaseMap){
   if(supabaseMap&&supabaseMap[fieldName])return supabaseMap[fieldName];
-  if(season==="2025-2026")return FIELDS.find(f=>f.name===fieldName)?.crop||"—";
+  if(season==="2025-2026")return FIELDS.find(f=>f.name===fieldName)?.baseCrop||"—";
   if(season==="2024-2025")return HISTORY_2024_25[fieldName]||"—";
   return "—";
 }
 async function saveCropPlanEntry(fieldName,crop,season){
   try{await sbFetch("farm_crop_plan?field_name=eq."+encodeURIComponent(fieldName)+"&season=eq."+encodeURIComponent(season),{method:"DELETE"});}catch(e){}
-  await sbFetch("farm_crop_plan",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify({field_name:fieldName,crop,season})});
+  const row={field_name:fieldName,crop,season};
+  const keep=startDateColumnOK&&seasonStarts[season]&&seasonStarts[season][fieldName];
+  if(keep)row.start_date=keep;
+  await sbFetch("farm_crop_plan",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(row)});
   if(!cropPlanCache[season])cropPlanCache[season]={};
   cropPlanCache[season][fieldName]=crop;
-  if(season===activeSeason){const f=FIELDS.find(x=>x.name===fieldName);if(f)f.crop=crop;}
+  if(season===fieldsSeason){const f=FIELDS.find(x=>x.name===fieldName);if(f)f.crop=crop;planMissing=false;try{renderFields();}catch(e){}}
+}
+async function saveSeasonStart(fieldName,season,iso){
+  if(!startDateColumnOK)throw new Error("Run this once in Supabase SQL: ALTER TABLE farm_crop_plan ADD COLUMN IF NOT EXISTS start_date date;");
+  await sbFetch("farm_crop_plan?field_name=eq."+encodeURIComponent(fieldName)+"&season=eq."+encodeURIComponent(season),{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({start_date:iso||null})});
+  if(!seasonStarts[season])seasonStarts[season]={};
+  if(iso)seasonStarts[season][fieldName]=iso;else delete seasonStarts[season][fieldName];
+  try{renderFields();}catch(e){}
 }
 async function renderCropPlanTab(){
   const container=document.getElementById("crop-plan-container");
   if(!container)return;
   const season=document.getElementById("cp-season")?.value||"2025-2026";
-  activeSeason=season;
   container.innerHTML=`<div style="color:#999;font-style:italic;padding:20px">Loading...</div>`;
   const supaMap=await loadCropPlanSeason(season);
   const isEditable=season>="2025-2026";
@@ -1635,6 +1796,10 @@ async function renderCropPlanTab(){
         html+=`<select data-cp-field="${f.name}" data-cp-season="${season}" style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;font-family:'Source Serif 4',serif;background:#FDFBF7">`;
         ALL_CROPS_LIST.forEach(c=>{html+=`<option value="${c}"${f.currentCrop===c?" selected":""}>${c}</option>`;});
         html+=`</select>`;
+        if(startDateColumnOK&&f.currentCrop!=="—"){
+          const sv=(seasonStarts[season]&&seasonStarts[season][f.name])||(season==="2025-2026"?"":defaultSeasonStart(season));
+          html+=`<div style="display:flex;align-items:center;gap:5px;margin-top:6px;font-size:10px;color:#666"><span>Starts</span><input type="date" data-cp-start="${f.name}" data-cp-season="${season}" value="${sv}" style="flex:1;min-width:0;padding:2px 4px;border:1px solid var(--border);border-radius:4px;font-size:11px;background:#FDFBF7"/></div>`;
+        }
       }else{html+=`<div style="font-size:11px;font-weight:600;color:${color}">${f.currentCrop}</div>`;}
       html+=`</div>`;
     });
@@ -1645,6 +1810,11 @@ async function renderCropPlanTab(){
     sel.addEventListener("change",async()=>{const fn=sel.dataset.cpField,s=sel.dataset.cpSeason;try{await saveCropPlanEntry(fn,sel.value,s);notify("✅ "+fn+" → "+sel.value);}catch(e){notify("⚠️ Save failed: "+e.message);}});
     sel.addEventListener("click",e=>e.stopPropagation());
   });
+  container.querySelectorAll("input[data-cp-start]").forEach(inp=>{
+    inp.addEventListener("change",async()=>{try{await saveSeasonStart(inp.dataset.cpStart,inp.dataset.cpSeason,inp.value);notify("✅ "+inp.dataset.cpStart+" start date saved");}catch(e){notify("⚠️ "+e.message);}});
+    inp.addEventListener("click",e=>e.stopPropagation());
+  });
+  if(isEditable&&!startDateColumnOK)container.insertAdjacentHTML("afterbegin",`<div style="background:#FFF8E1;border-left:3px solid #C4870A;border-radius:4px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:#7A5A00">Per-field start dates need one extra column. Run this once in the Supabase SQL editor: <code>ALTER TABLE farm_crop_plan ADD COLUMN IF NOT EXISTS start_date date;</code></div>`);
   container.querySelectorAll("[data-diary-field]").forEach(el=>{
     el.addEventListener("click",()=>{showTab("fields");showDiary(el.dataset.diaryField);});
   });
@@ -2949,6 +3119,319 @@ function initContractingTab(){
   if(dateEl) dateEl.value = new Date().toISOString().slice(0,10);
 }
 
+
+// ── Livestock (contract rearing / grazing): head counts, nights and invoice rows ──
+const STOCK={
+  cattle:{label:"Cattle",icon:"🐄",title:"Cattle · Contract Rearing",firstLine:"Yearlings Summer Grazing"},
+  sheep:{label:"Sheep",icon:"🐑",title:"Sheep · Contract Grazing",firstLine:"Sheep Grazing"}
+};
+let stockData={cattle:{clients:[],moves:[]},sheep:{clients:[],moves:[]}},stockLoaded=false,stockErr="",stockLines={cattle:[],sheep:[]};
+const STOCK_SQL=`create table if not exists farm_stock_clients (
+  id uuid primary key default gen_random_uuid(),
+  species text not null check (species in ('cattle','sheep')),
+  name text not null,
+  rate numeric not null,
+  first_line text,
+  created_at timestamptz default now(),
+  unique (species, name)
+);
+create table if not exists farm_stock_moves (
+  id uuid primary key default gen_random_uuid(),
+  species text not null check (species in ('cattle','sheep')),
+  client text not null,
+  move_date date not null,
+  head_change integer not null,
+  note text,
+  created_at timestamptz default now()
+);
+alter table farm_stock_clients enable row level security;
+alter table farm_stock_moves enable row level security;
+create policy "stock_clients_all" on farm_stock_clients for all using (true) with check (true);
+create policy "stock_moves_all" on farm_stock_moves for all using (true) with check (true);`;
+
+function sEsc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function sDay(iso){const p=iso.split("-");return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/86400000);}
+function sIso(n){return new Date(n*86400000).toISOString().slice(0,10);}
+function sDM(iso){const p=iso.split("-");return (+p[2])+"/"+(+p[1]);}
+function sDMY(iso){const p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0].slice(2);}
+function sToday(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function sMoney(n){return "£"+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+// head on the farm for the NIGHT of the given date (a move on that date counts: arrivals are charged that night, departures are not)
+function stockHeadOn(moves,client,iso){let n=0;moves.forEach(m=>{if(m.client===client&&m.move_date<=iso)n+=(+m.head_change||0);});return n;}
+
+// period = first night .. last night (inclusive). One line per stretch where the head count is constant.
+function stockBuildLines(moves,client,fromIso,toIso,rate,firstLine){
+  const s0=sDay(fromIso),e0=sDay(toIso)+1;
+  const mine=moves.filter(m=>m.client===client);
+  const cuts=[...new Set(mine.map(m=>sDay(m.move_date)).filter(d=>d>s0&&d<e0))].sort((a,b)=>a-b);
+  const bounds=[s0,...cuts,e0],out=[];
+  for(let i=0;i<bounds.length-1;i++){
+    const a=bounds[i],b=bounds[i+1],iso=sIso(a);
+    const qty=stockHeadOn(mine,client,iso);
+    const here=mine.filter(m=>sDay(m.move_date)===a);
+    let desc=firstLine||"";
+    if(here.length) desc=here.map(m=>(m.note&&String(m.note).trim())?String(m.note).trim():((+m.head_change>0)?((+m.head_change)+" arrived"):((-m.head_change)+" left"))).join(", ")+" "+sDM(iso);
+    const nights=b-a;
+    out.push({desc,qty,rate,nights,amount:Math.round(qty*rate*nights*100)/100,from:iso,skip:qty<=0});
+  }
+  return out;
+}
+
+async function loadStock(){
+  try{
+    const [cl,mv]=await Promise.all([
+      sbFetch("farm_stock_clients?order=name.asc"),
+      sbFetch("farm_stock_moves?order=move_date.asc,created_at.asc&limit=5000")
+    ]);
+    stockData={cattle:{clients:[],moves:[]},sheep:{clients:[],moves:[]}};
+    (cl||[]).forEach(c=>{if(stockData[c.species])stockData[c.species].clients.push(c);});
+    (mv||[]).forEach(m=>{if(stockData[m.species])stockData[m.species].moves.push(m);});
+    stockErr="";
+  }catch(e){stockErr=e.message||"error";}
+  stockLoaded=true;
+  ["cattle","sheep"].forEach(sp=>{if(document.getElementById(sp+"-setup"))stockRender(sp);});
+}
+
+function stockTabHtml(sp){
+  const S=STOCK[sp],p=sp+"-";
+  return `<div style="padding:16px">
+  <div style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:14px">${S.icon} ${S.title}</div>
+  <div id="${p}setup"></div>
+  <div id="${p}summary" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"></div>
+
+  ${sp==="cattle"?`<div class="sk-card">
+    <div class="sk-h">Paste your WhatsApp message</div>
+    <textarea id="${p}ps-text" class="sk-in" rows="6" placeholder="14 yearlings &amp; 1 incalf back to BW&#10;14 incalf arrived at LG&#10;Count&#10;79 Yearlings&#10;72 in calf. Inc Bull&#10;Total 150"></textarea>
+    <div class="sk-grid2" style="margin-top:8px">
+      <div><label class="sk-l">Date of the move</label><input type="date" id="${p}ps-date" class="sk-in"/></div>
+      <div></div>
+    </div>
+    <div class="sk-grid2">
+      <div><label class="sk-l">Yearlings are billed to</label><select id="${p}ps-yc" class="sk-in"></select></div>
+      <div><label class="sk-l">In-calf are billed to</label><select id="${p}ps-ic" class="sk-in"></select></div>
+    </div>
+    <button class="sk-btn alt" onclick="stockParseRun()">Read message</button>
+    <div id="${p}ps-out" style="margin-top:12px"></div>
+  </div>
+
+  `:""}<div class="sk-card">
+    <div class="sk-h">Log a movement</div>
+    <div class="sk-grid2">
+      <div><label class="sk-l">Date</label><input type="date" id="${p}mv-date" class="sk-in"/></div>
+      <div><label class="sk-l">Client</label><select id="${p}mv-client" class="sk-in"></select></div>
+    </div>
+    <div class="sk-grid2">
+      <div><label class="sk-l">Arrived / left</label><select id="${p}mv-dir" class="sk-in"><option value="on">Arrived (on)</option><option value="off">Left (off)</option></select></div>
+      <div><label class="sk-l">Number of head</label><input type="number" id="${p}mv-n" min="1" step="1" placeholder="25" class="sk-in"/></div>
+    </div>
+    <div style="margin-bottom:10px"><label class="sk-l">Note (shows on the invoice line, e.g. "22 back to BW" or "25 arrived at LG")</label><input type="text" id="${p}mv-note" class="sk-in" placeholder="Optional"/></div>
+    <button class="sk-btn" onclick="stockAddMove('${sp}')">Save movement</button>
+    <div style="font-size:11px;color:var(--muted);margin-top:8px">The first entry for a client is their opening count: log it as "Arrived" on the day they came.</div>
+  </div>
+
+  <div class="sk-card">
+    <div class="sk-h">Invoice rows</div>
+    <div class="sk-grid2">
+      <div><label class="sk-l">Client</label><select id="${p}inv-client" class="sk-in"></select></div>
+      <div><label class="sk-l">Month</label><input type="month" id="${p}inv-month" class="sk-in" onchange="stockMonth('${sp}')"/></div>
+    </div>
+    <div class="sk-grid2">
+      <div><label class="sk-l">First night</label><input type="date" id="${p}inv-from" class="sk-in"/></div>
+      <div><label class="sk-l">Last night</label><input type="date" id="${p}inv-to" class="sk-in"/></div>
+    </div>
+    <button class="sk-btn alt" onclick="stockBuild('${sp}')">Work out invoice rows</button>
+    <div id="${p}inv-out" style="margin-top:12px"></div>
+  </div>
+
+  <div class="sk-card">
+    <div class="sk-h">Movements</div>
+    <div id="${p}moves" style="overflow-x:auto"></div>
+  </div>
+
+  <div class="sk-card">
+    <div class="sk-h">Clients and rates</div>
+    <div class="sk-grid2">
+      <div><label class="sk-l">Client name</label><input type="text" id="${p}cl-name" class="sk-in" placeholder="e.g. Westondale Ltd"/></div>
+      <div><label class="sk-l">Rate (£ per head per night)</label><input type="number" id="${p}cl-rate" step="0.01" class="sk-in" placeholder="1.39"/></div>
+    </div>
+    <div style="margin-bottom:10px"><label class="sk-l">First invoice line (used when nothing moved on the first night)</label><input type="text" id="${p}cl-first" class="sk-in" value="${sEsc(S.firstLine)}"/></div>
+    <button class="sk-btn" onclick="stockAddClient('${sp}')">Add client</button>
+    <div id="${p}clients" style="margin-top:12px;overflow-x:auto"></div>
+  </div>
+</div>`;
+}
+
+function stockInitTab(sp){
+  const el=document.getElementById("tab-"+sp);
+  if(!el.dataset.built){
+    el.innerHTML=stockTabHtml(sp);el.dataset.built="1";
+    document.getElementById(sp+"-mv-date").value=sToday();
+    const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);
+    document.getElementById(sp+"-inv-month").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+    stockMonth(sp);
+  }
+  if(!stockLoaded)loadStock();else stockRender(sp);
+}
+
+function stockOpts(sp,sel){
+  const cl=stockData[sp].clients;
+  return cl.length?cl.map(c=>`<option value="${sEsc(c.name)}"${c.name===sel?" selected":""}>${sEsc(c.name)}</option>`).join(""):`<option value="">Add a client first</option>`;
+}
+
+function stockRender(sp){
+  const d=stockData[sp],S=STOCK[sp],g=id=>document.getElementById(sp+"-"+id);
+  if(!g("setup"))return;
+  g("setup").innerHTML=stockErr?`<div style="background:#FFF3CD;border:1px solid #E6B800;border-radius:8px;padding:12px;margin-bottom:14px;font-size:12px;color:#856404"><b>Set-up needed.</b> The cattle/sheep tables aren't in Supabase yet. Open Supabase → SQL Editor, paste the SQL below, run it once, then reload this page.<div style="margin:8px 0"><button class="sk-btn" onclick="stockCopySql()">Copy SQL</button></div><pre style="white-space:pre-wrap;font-size:10px;background:#fff;border:1px solid #E6B800;border-radius:5px;padding:8px;max-height:140px;overflow:auto">${sEsc(STOCK_SQL)}</pre><div style="font-size:10px;margin-top:6px">${sEsc(stockErr).slice(0,160)}</div></div>`:"";
+  const today=sToday();
+  g("summary").innerHTML=d.clients.length?d.clients.map(c=>`<div style="background:#fff;border:1px solid var(--border);border-left:3px solid var(--gm);border-radius:8px;padding:10px 14px;min-width:140px"><div style="font-size:11px;color:var(--muted)">${sEsc(c.name)}</div><div style="font-size:22px;font-weight:700;color:var(--gd)">${stockHeadOn(d.moves,c.name,today)}<span style="font-size:11px;font-weight:400;color:var(--muted)"> head now</span></div><div style="font-size:11px;color:var(--muted)">${sMoney(+c.rate)} per head per night</div></div>`).join(""):`<div style="font-size:12px;color:var(--muted);font-style:italic">No clients yet. Add one under "Clients and rates" below.</div>`;
+  ["mv-client","inv-client"].forEach(id=>{const el=g(id);const cur=el.value;el.innerHTML=stockOpts(sp,cur);});
+  if(g("ps-yc")){
+    const cl=d.clients,yDef=(cl.find(c=>!/calf/i.test(c.name))||cl[0]||{}).name,iDef=(cl.find(c=>/calf/i.test(c.name))||{}).name;
+    const yc=g("ps-yc"),ic=g("ps-ic"),yCur=yc.value,iCur=ic.value;
+    yc.innerHTML=stockOpts(sp,yCur||yDef);
+    ic.innerHTML=`<option value="">– none set up –</option>`+cl.map(c=>`<option value="${sEsc(c.name)}"${c.name===(iCur||iDef)?" selected":""}>${sEsc(c.name)}</option>`).join("");
+    if(!g("ps-date").value)g("ps-date").value=sToday();
+  }
+  // movements with running head count per client
+  const run={};
+  const rows=d.moves.slice().sort((a,b)=>a.move_date<b.move_date?-1:a.move_date>b.move_date?1:((a.created_at||"")<(b.created_at||"")?-1:1)).map(m=>{run[m.client]=(run[m.client]||0)+(+m.head_change||0);return Object.assign({},m,{total:run[m.client]});}).reverse().slice(0,80);
+  g("moves").innerHTML=rows.length?`<table class="sk-tbl"><tr><th>Date</th><th>Client</th><th class="n">Head</th><th>Note</th><th class="n">Then on farm</th><th></th></tr>${rows.map(m=>`<tr><td>${sDMY(m.move_date)}</td><td>${sEsc(m.client)}</td><td class="n" style="color:${m.head_change>0?"#2D6A2D":"#B0392B"};font-weight:700">${m.head_change>0?"+":""}${m.head_change}</td><td>${sEsc(m.note||"")}</td><td class="n">${m.total}</td><td><span class="sk-x" onclick="stockDelMove('${sp}','${m.id}')">✕</span></td></tr>`).join("")}</table>`:`<div style="font-size:12px;color:var(--muted);font-style:italic">No movements logged yet.</div>`;
+  g("clients").innerHTML=d.clients.length?`<table class="sk-tbl"><tr><th>Client</th><th class="n">£ / head / night</th><th>First line</th><th></th></tr>${d.clients.map(c=>`<tr><td>${sEsc(c.name)}</td><td class="n"><input type="number" step="0.01" value="${c.rate}" class="sk-in" style="width:80px" onchange="stockSaveClient('${sp}','${c.id}','rate',this.value)"/></td><td><input type="text" value="${sEsc(c.first_line||"")}" class="sk-in" onchange="stockSaveClient('${sp}','${c.id}','first_line',this.value)"/></td><td><span class="sk-x" onclick="stockDelClient('${sp}','${c.id}')">✕</span></td></tr>`).join("")}</table>`:"";
+}
+
+function stockCopySql(){stockCopy(STOCK_SQL).then(ok=>notify(ok?"SQL copied":"Couldn't copy – select the text and copy it"));}
+async function stockCopy(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+  const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();return ok;
+}
+
+async function stockAddClient(sp){
+  const g=id=>document.getElementById(sp+"-"+id);
+  const name=g("cl-name").value.trim(),rate=parseFloat(g("cl-rate").value),first=g("cl-first").value.trim();
+  if(!name||!(rate>0)){notify("Enter a client name and a rate");return;}
+  try{
+    await sbFetch("farm_stock_clients",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({species:sp,name,rate,first_line:first||STOCK[sp].firstLine})});
+    g("cl-name").value="";g("cl-rate").value="";notify("Client added");await loadStock();
+  }catch(e){notify("Couldn't add client: "+String(e.message).slice(0,80));}
+}
+async function stockSaveClient(sp,id,field,value){
+  const body={};body[field]=field==="rate"?parseFloat(value):String(value).trim();
+  if(field==="rate"&&!(body.rate>0)){notify("Enter a rate above 0");return;}
+  try{await sbFetch("farm_stock_clients?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(body)});notify("Saved");await loadStock();}
+  catch(e){notify("Couldn't save: "+String(e.message).slice(0,80));}
+}
+async function stockDelClient(sp,id){
+  if(!confirm("Remove this client? Their logged movements stay in the database."))return;
+  try{await sbFetch("farm_stock_clients?id=eq."+id,{method:"DELETE"});await loadStock();}catch(e){notify("Couldn't remove: "+String(e.message).slice(0,80));}
+}
+async function stockAddMove(sp){
+  const g=id=>document.getElementById(sp+"-"+id);
+  const client=g("mv-client").value,date=g("mv-date").value,dir=g("mv-dir").value,n=parseInt(g("mv-n").value,10),note=g("mv-note").value.trim();
+  if(!client||!date||!(n>0)){notify("Choose a client, a date and the number of head");return;}
+  const change=dir==="off"?-n:n;
+  const after=stockHeadOn(stockData[sp].moves,client,date)+change;
+  if(after<0&&!confirm("That would leave "+after+" head on the farm on that date. Save anyway?"))return;
+  try{
+    await sbFetch("farm_stock_moves",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({species:sp,client,move_date:date,head_change:change,note:note||null})});
+    g("mv-n").value="";g("mv-note").value="";notify("Movement saved");await loadStock();
+  }catch(e){notify("Couldn't save: "+String(e.message).slice(0,80));}
+}
+async function stockDelMove(sp,id){
+  if(!confirm("Delete this movement?"))return;
+  try{await sbFetch("farm_stock_moves?id=eq."+id,{method:"DELETE"});await loadStock();}catch(e){notify("Couldn't delete: "+String(e.message).slice(0,80));}
+}
+
+function stockMonth(sp){
+  const m=document.getElementById(sp+"-inv-month").value;if(!m)return;
+  const y=+m.slice(0,4),mo=+m.slice(5,7),last=new Date(y,mo,0).getDate();
+  document.getElementById(sp+"-inv-from").value=m+"-01";
+  document.getElementById(sp+"-inv-to").value=m+"-"+String(last).padStart(2,"0");
+}
+
+function stockBuild(sp){
+  const g=id=>document.getElementById(sp+"-"+id),out=g("inv-out");
+  const name=g("inv-client").value,from=g("inv-from").value,to=g("inv-to").value;
+  const c=stockData[sp].clients.find(x=>x.name===name);
+  if(!c||!from||!to){out.innerHTML=`<div style="font-size:12px;color:#B0392B">Choose a client and the first and last night.</div>`;return;}
+  if(to<from){out.innerHTML=`<div style="font-size:12px;color:#B0392B">The last night is before the first night.</div>`;return;}
+  const lines=stockBuildLines(stockData[sp].moves,name,from,to,+c.rate,c.first_line||STOCK[sp].firstLine);
+  stockLines[sp]=lines;
+  const billed=lines.filter(l=>!l.skip),nights=lines.reduce((a,l)=>a+l.nights,0),total=billed.reduce((a,l)=>a+l.amount,0);
+  const days=sDay(to)-sDay(from)+1;
+  const neg=lines.some(l=>l.qty<0);
+  out.innerHTML=(billed.length?`<div style="overflow-x:auto"><table class="sk-tbl"><tr><th>Description</th><th class="n">Qty</th><th class="n">£ / unit</th><th class="n">Nights</th><th class="n">Amount</th></tr>${lines.map(l=>`<tr style="${l.skip?"color:#AAA;font-style:italic":""}"><td>${sEsc(l.desc)}${l.skip?" (none on farm – not billed)":""}</td><td class="n">${l.qty}</td><td class="n">${l.rate.toFixed(2)}</td><td class="n">${l.nights}</td><td class="n">${l.skip?"–":sMoney(l.amount)}</td></tr>`).join("")}<tr><td colspan="3" style="font-weight:700">Net total</td><td class="n" style="font-weight:700">${billed.reduce((a,l)=>a+l.nights,0)}</td><td class="n" style="font-weight:700">${sMoney(total)}</td></tr></table></div>
+  <div style="font-size:11px;color:var(--muted);margin:8px 0">${nights===days?`✓ The lines cover all ${days} nights, ${sDMY(from)} to ${sDMY(to)}.`:`⚠ The lines cover ${nights} of ${days} nights.`}${neg?` <span style="color:#B0392B">⚠ The head count goes below zero at some point: check the movements.</span>`:""}</div>
+  <button class="sk-btn alt" onclick="stockCopyRows('${sp}')">Copy rows for the spreadsheet</button>
+  <div style="font-size:11px;color:var(--muted);margin-top:6px">Copies Description, Quantity, Cost per unit and Number of nights (no Amount column, so your sheet's formula still works). Paste into the first empty row of the invoice table.</div>`
+  :`<div style="font-size:12px;color:var(--muted);font-style:italic">No head on the farm for this client in that period.</div>`);
+}
+async function stockCopyRows(sp){
+  const rows=stockLines[sp].filter(l=>!l.skip).map(l=>[l.desc,l.qty,l.rate.toFixed(2),l.nights].join("\t")).join("\n");
+  const ok=await stockCopy(rows);notify(ok?"Rows copied – paste them into your invoice":"Couldn't copy – try again");
+}
+
+// ── Paste a WhatsApp movement message ──
+let stockParsed=null;
+function stockParse(text){
+  const out={moves:[],counts:{},unparsed:[]};let inCount=false;
+  const re=/(\d+)\s*(yearlings?|heifers?|in[\s-]?calf|incalf)/gi;
+  text.split(/\r?\n/).forEach(raw=>{
+    const line=raw.trim();if(!line)return;
+    if(/^count\b/i.test(line)){inCount=true;return;}
+    const tm=line.match(/\btotal\D{0,5}(\d+)/i);
+    if(tm){out.counts.total=+tm[1];return;}
+    const pairs=[];let m;re.lastIndex=0;
+    while((m=re.exec(line)))pairs.push({n:+m[1],cls:/calf/i.test(m[2])?"incalf":"yearlings"});
+    if(inCount){if(pairs.length)pairs.forEach(p=>{out.counts[p.cls]=p.n;});else out.unparsed.push(line);return;}
+    const dir=/\b(arrived|arrive|arrival|arrivals|came|delivered|brought)\b/i.test(line)?"on":(/\b(back|left|leaving|gone|off|sold|returned|collected|away|moved)\b/i.test(line)?"off":null);
+    let assumed=false,phrase;
+    if(!pairs.length){const b=line.match(/^(\d+)\b/);if(b){pairs.push({n:+b[1],cls:"yearlings"});assumed=true;phrase=line.replace(/^\d+/,"");}}
+    else phrase=line.replace(re,"");
+    if(!pairs.length||!dir){out.unparsed.push(line);return;}
+    phrase=phrase.replace(/\band\b|&|,/gi," ").replace(/\s+/g," ").trim();
+    pairs.forEach(p=>out.moves.push({cls:p.cls,dir,n:p.n,note:(p.n+" "+phrase).trim(),assumed}));
+  });
+  return out;
+}
+function stockParseRun(){
+  const g=id=>document.getElementById("cattle-"+id),out=g("ps-out");
+  const r=stockParse(g("ps-text").value);
+  const date=g("ps-date").value,yc=g("ps-yc").value,ic=g("ps-ic").value;
+  const cname=cls=>cls==="incalf"?ic:yc;
+  let html="",warn=[];
+  if(!date)warn.push("Pick the date of the move.");
+  if(!r.moves.length)warn.push("I couldn't find any movements in that message.");
+  r.moves.forEach(m=>{m.client=cname(m.cls);m.change=m.dir==="off"?-m.n:m.n;if(!m.client)warn.push("No client set for "+(m.cls==="incalf"?"in-calf":"yearlings")+": add an \"in calf\" client under Clients and rates first.");if(m.assumed)warn.push("\""+m.note+"\" doesn't say yearlings or in-calf: I assumed yearlings.");});
+  const ok=r.moves.length&&!warn.length;
+  if(r.moves.length)html+=`<table class="sk-tbl"><tr><th>Client</th><th class="n">Head</th><th>Invoice note</th></tr>${r.moves.map(m=>`<tr><td>${sEsc(m.client||"?")}</td><td class="n" style="font-weight:700;color:${m.change>0?"#2D6A2D":"#B0392B"}">${m.change>0?"+":""}${m.change}</td><td>${sEsc(m.note)}</td></tr>`).join("")}</table>`;
+  // cross-check against the message's own counts
+  if(r.moves.length&&date){
+    const d=stockData.cattle,after=cl=>cl?stockHeadOn(d.moves,cl,date)+r.moves.filter(m=>m.client===cl).reduce((a,m)=>a+m.change,0):null;
+    const aY=after(yc),aI=after(ic),c=r.counts;
+    const chk=[];
+    if(c.yearlings!=null&&aY!=null)chk.push(["Yearlings",aY,c.yearlings]);
+    if(c.incalf!=null&&aI!=null)chk.push(["In-calf",aI,c.incalf]);
+    if(chk.length)html+=`<div style="font-size:12px;margin-top:10px"><b>Check against your count</b><table class="sk-tbl"><tr><th></th><th class="n">App will show</th><th class="n">Message says</th><th></th></tr>${chk.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${x[2]}</td><td>${x[1]===x[2]?"✓":"<span style=\"color:#B0392B\">⚠ differs by "+(x[2]-x[1])+"</span>"}</td></tr>`).join("")}</table></div>`;
+    if(c.total!=null&&c.yearlings!=null&&c.incalf!=null&&c.yearlings+c.incalf!==c.total)warn.push("Your message counts "+c.yearlings+" + "+c.incalf+" = "+(c.yearlings+c.incalf)+", but says total "+c.total+". Worth checking before you rely on it (the bull may be counted differently).");
+    if(chk.some(x=>x[1]!==x[2]))warn.push("The app's counts differ from your message. If this is the first message you're entering, log each group's opening count first (as \"Arrived\" on the day they came).");
+  }
+  if(r.unparsed.length)warn.push("Couldn't read: "+r.unparsed.map(l=>"\""+l+"\"").join(", "));
+  if(warn.length)html+=`<div style="font-size:12px;color:#856404;background:#FFF3CD;border-radius:6px;padding:8px;margin-top:10px">${warn.map(w=>"⚠ "+sEsc(w)).join("<br>")}</div>`;
+  if(r.moves.length&&date&&r.moves.every(m=>m.client))html+=`<div style="margin-top:10px"><button class="sk-btn" onclick="stockParseSave()">Save these movements</button></div>`;
+  stockParsed={moves:r.moves,date};out.innerHTML=html;
+}
+async function stockParseSave(){
+  if(!stockParsed)return;
+  try{
+    for(const m of stockParsed.moves)
+      await sbFetch("farm_stock_moves",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({species:"cattle",client:m.client,move_date:stockParsed.date,head_change:m.change,note:m.note})});
+    document.getElementById("cattle-ps-text").value="";document.getElementById("cattle-ps-out").innerHTML="";stockParsed=null;
+    notify("Movements saved");await loadStock();
+  }catch(e){notify("Couldn't save: "+String(e.message).slice(0,80));}
+}
+
 loadSetup();
 init();
 </script>
@@ -2976,6 +3459,7 @@ init();
           <option value="Spring Barley">Spring Barley</option>
           <option value="Spring Wheat">Spring Wheat</option>
           <option value="Turnips">Turnips</option>
+          <option value="Over Winter Fast Grass">Over Winter Fast Grass</option>
         </select>
       </div>
       <div style="margin-left:auto;display:flex;gap:8px">
@@ -3014,6 +3498,7 @@ init();
           <option value="Spring Barley">Spring Barley</option>
           <option value="Spring Wheat">Spring Wheat</option>
           <option value="Turnips">Turnips</option>
+          <option value="Over Winter Fast Grass">Over Winter Fast Grass</option>
           <option value="All Crops">All Crops (shared)</option>
         </select>
       </div>
@@ -3334,6 +3819,9 @@ init();
     <div style="color:#999;font-style:italic">Loading weather...</div>
   </div>
 </div>
+
+<div id="tab-cattle" style="display:none"></div>
+<div id="tab-sheep" style="display:none"></div>
 
 </body>
 </html>
