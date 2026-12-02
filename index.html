@@ -3376,15 +3376,15 @@ async function stockCopyRows(sp){
 let stockParsed=null;
 function stockParse(text){
   const out={moves:[],counts:{},unparsed:[]};let inCount=false;
-  const re=/(\d+)\s*(yearlings?|heifers?|in[\s-]?calf|incalf)/gi;
+  const re=/(\d+)\s*(?:[a-z]+\s+){0,2}?(heifers?\s+in[\s-]?calf|yearlings?|heifers?(?!\s+in[\s-]?calf)|in[\s-]?calf|bull)/gi;
   text.split(/\r?\n/).forEach(raw=>{
     const line=raw.trim();if(!line)return;
     if(/^count\b/i.test(line)){inCount=true;return;}
     const tm=line.match(/\btotal\D{0,5}(\d+)/i);
     if(tm){out.counts.total=+tm[1];return;}
     const pairs=[];let m;re.lastIndex=0;
-    while((m=re.exec(line)))pairs.push({n:+m[1],cls:/calf/i.test(m[2])?"incalf":"yearlings"});
-    if(inCount){if(pairs.length)pairs.forEach(p=>{out.counts[p.cls]=p.n;});else out.unparsed.push(line);return;}
+    while((m=re.exec(line)))pairs.push({n:+m[1],cls:/calf|bull/i.test(m[2])?"incalf":"yearlings",bull:/bull/i.test(m[2])});
+    if(inCount){if(pairs.length)pairs.forEach(p=>{if(!p.bull)out.counts[p.cls]=p.n;});else out.unparsed.push(line);return;}
     const toIC=/\b(?:to|into)\s+(?:the\s+)?in[\s-]?calf/i.test(line),toY=/\b(?:to|into)\s+(?:the\s+)?(?:yearlings?|heifers?)\b/i.test(line);
     if((toIC||toY)&&!/\b(arrived|back to|left|sold)\b/i.test(line)){
       const nm=line.match(/(\d+)/);
@@ -3398,8 +3398,9 @@ function stockParse(text){
     if(!pairs.length){const b=line.match(/^(\d+)\b/);if(b){pairs.push({n:+b[1],cls:"yearlings"});assumed=true;phrase=line.replace(/^\d+/,"");}}
     else phrase=line.replace(re,"");
     if(!pairs.length||!dir){out.unparsed.push(line);return;}
-    phrase=phrase.replace(/\band\b|&|,/gi," ").replace(/\s+/g," ").trim();
-    pairs.forEach(p=>out.moves.push({cls:p.cls,dir,n:p.n,note:(p.n+" "+phrase).trim(),assumed}));
+    phrase=phrase.replace(/\band\b|&|,|\bheifers?\b/gi," ").replace(/\s+/g," ").trim();
+    const grp={};pairs.forEach(p=>{const g=grp[p.cls]||(grp[p.cls]={n:0,bull:false});g.n+=p.n;if(p.bull)g.bull=true;});
+    Object.keys(grp).forEach(cls=>out.moves.push({cls,dir,n:grp[cls].n,note:(grp[cls].n+" "+phrase+(grp[cls].bull?" inc bull":"")).trim(),assumed}));
   });
   return out;
 }
